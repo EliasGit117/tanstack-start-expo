@@ -24,7 +24,7 @@
   },
   "devDependencies": {
     "@repo/typescript-config": "workspace:*",
-    "@tanstack/react-router": "^1.170.17",
+    "@tanstack/react-router": "^1.170.46",
     "@types/react": "catalog:",
     "expo-router": "~56.2.15",
     "react": "catalog:",
