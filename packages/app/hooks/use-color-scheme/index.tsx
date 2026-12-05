@@ -1,7 +1,7 @@
 import { useColorScheme as useNativewindColorScheme } from 'nativewind';
 import { useEffect, useState } from 'react';
-import { useThemeContext } from '@app/providers/theme/context';
-import { Theme } from '@app/providers/theme/types';
+import { useThemeContext } from '../../providers/theme/context';
+import { Theme } from '../../providers/theme/types';
 
 
 export function useColorScheme() {

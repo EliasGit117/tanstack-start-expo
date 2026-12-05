@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
-import { Button } from '@app/components/ui/button';
-import { Text } from '@app/components/ui/text';
+import { Button } from '../../components/ui/button';
+import { Text } from '../../components/ui/text';
 import {
   Card,
   CardHeader,
@@ -9,14 +9,14 @@ import {
   CardDescription,
   CardContent,
   CardFooter
-} from '@app/components/ui/card';
-import { TextLink } from '@navigation';
-import { m } from '@app/paraglide/messages';
-import { isLocale, locales } from '@app/paraglide/runtime';
-import { getLocale, setLocale } from '@app/paraglide/runtime';
-import { ToggleGroup, ToggleGroupItem } from '@app/components/ui/toggle-group';
+} from '../../components/ui/card';
+import { TextLink } from '@repo/navigation';
+import { m } from '../../paraglide/messages';
+import { isLocale, locales } from '../../paraglide/runtime';
+import { getLocale, setLocale } from '../../paraglide/runtime';
+import { ToggleGroup, ToggleGroupItem } from '../../components/ui/toggle-group';
 import { TimerResetIcon } from 'lucide-react-native';
-import { Icon } from '@app/components/ui/icon';
+import { Icon } from '../../components/ui/icon';
 import {
   Dialog,
   DialogClose,
@@ -26,7 +26,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from '@app/components/ui/dialog';
+} from '../../components/ui/dialog';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -34,7 +34,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@app/components/ui/dropdown-menu';
+} from '../../components/ui/dropdown-menu';
 
 
 export function HomeScreen() {
@@ -98,7 +98,7 @@ export function HomeScreen() {
         <CardHeader>
           <CardTitle>{m['features.home.title']()}</CardTitle>
           <CardDescription>
-            {m['features.home.subtitle']({ app: '@app', ui: 'components/ui', navigation: '@navigation' })}
+            {m['features.home.subtitle']({ app: '@repo/app', ui: 'components/ui', navigation: '@repo/navigation' })}
           </CardDescription>
         </CardHeader>
 

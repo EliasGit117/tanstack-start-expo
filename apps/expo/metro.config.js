@@ -1,6 +1,6 @@
 // Metro config for a Bun/Yarn workspaces monorepo.
 // Lets Metro find hoisted deps at the repo root and transpile the
-// in-source @repo/ui package (which lives outside this app folder).
+// in-source @repo/* packages (which live outside this app folder).
 const { getDefaultConfig } = require('expo/metro-config')
 const { withNativeWind } = require('nativewind/metro')
 const path = require('path')

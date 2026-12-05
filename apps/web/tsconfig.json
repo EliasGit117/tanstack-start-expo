@@ -4,9 +4,7 @@
     "jsxImportSource": "nativewind",
     "types": ["@rsbuild/core/types"],
     "paths": {
-      "@/*": ["./src/*"],
-      "@app/*": ["../../packages/app/src/*"],
-      "@navigation": ["../../packages/navigation/src/index.ts"]
+      "@/*": ["./src/*"]
     }
   },
   "include": ["**/*.ts", "**/*.tsx"]

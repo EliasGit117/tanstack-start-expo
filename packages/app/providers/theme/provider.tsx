@@ -2,7 +2,7 @@ import type { PropsWithChildren } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { ThemeProvider as NavThemeProvider } from 'expo-router/react-navigation';
 import { ThemeContextProvider } from './context';
-import { useColorScheme } from '@app/hooks/use-color-scheme';
+import { useColorScheme } from '../../hooks/use-color-scheme';
 import { NAV_THEME } from './theme';
 
 // Native theme provider. NativeWind drives the `dark` class from the persisted

@@ -7,14 +7,14 @@
       "dependsOn": ["^transit"]
     },
     "i18n:compile": {
-      "description": "Compiles Paraglide messages into packages/app/src/paraglide. Options live in packages/app/i18n.config.mts.",
+      "description": "Compiles Paraglide messages into packages/app/paraglide. Options live in packages/app/i18n.config.mts.",
       "inputs": [
         "messages/**",
         "project.inlang/settings.json",
         "i18n.config.mts",
         "scripts/compile-i18n.ts"
       ],
-      "outputs": ["src/paraglide/**"]
+      "outputs": ["paraglide/**"]
     },
     "build": {
       "description": "Production build. For apps/web: Rsbuild client and server bundles in dist/.",

@@ -1,7 +1,7 @@
 import { createRouter as createTanStackRouter } from '@tanstack/react-router';
 import { routeTree } from './routeTree.gen';
 import { setupRouterSsrQueryIntegration } from '@tanstack/react-router-ssr-query';
-import { deLocalizeUrl, localizeUrl } from '@app/paraglide/runtime';
+import { deLocalizeUrl, localizeUrl } from '@repo/app/paraglide/runtime';
 import { QueryClient } from '@tanstack/react-query';
 
 

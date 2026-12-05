@@ -1,10 +1,10 @@
 import { View } from 'react-native';
 import { Link } from '@tanstack/react-router';
-import { buttonTextVariants, buttonVariants } from '@app/components/ui/button';
-import { Text } from '@app/components/ui/text';
-import { cn } from '@app/lib/utils';
+import { buttonTextVariants, buttonVariants } from '@repo/app/components/ui/button';
+import { Text } from '@repo/app/components/ui/text';
+import { cn } from '@repo/app/lib/utils';
 import type { ComponentProps, FC } from 'react';
-import { m } from '@app/paraglide/messages';
+import { m } from '@repo/app/paraglide/messages';
 
 
 export const Header: FC<ComponentProps<typeof View>> = () => {

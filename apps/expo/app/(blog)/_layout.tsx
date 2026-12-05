@@ -1,5 +1,5 @@
 import { Stack } from 'expo-router'
-import { m } from '@app/paraglide/messages'
+import { m } from '@repo/app/paraglide/messages'
 
 export default function HomeLayout() {
   return (

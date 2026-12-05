@@ -27,7 +27,7 @@ web-build
 .turbo
 
 # paraglide / inlang generated files
-packages/app/src/paraglide
+packages/app/paraglide
 packages/app/project.inlang/.gitignore
 packages/app/project.inlang/.meta.json
 packages/app/project.inlang/README.md

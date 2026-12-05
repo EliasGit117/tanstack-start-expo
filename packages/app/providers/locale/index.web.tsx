@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { cookieName } from '@app/paraglide/runtime';
+import { cookieName } from '../../paraglide/runtime';
 
 // Paraglide bundler plugin handles locale state
 export function LocaleProvider({ children }: { children: ReactNode }) {

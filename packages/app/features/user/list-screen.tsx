@@ -1,9 +1,9 @@
 import { ScrollView, View } from 'react-native'
-import { TextLink } from '@navigation'
-import { m } from '@app/paraglide/messages'
-import { USERS } from '@app/lib/users'
-import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '@app/components/ui/card'
-import { Text } from '@app/components/ui/text'
+import { TextLink } from '@repo/navigation'
+import { m } from '../../paraglide/messages'
+import { USERS } from '../../lib/users'
+import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '../../components/ui/card'
+import { Text } from '../../components/ui/text'
 
 export function UserListScreen() {
   return (

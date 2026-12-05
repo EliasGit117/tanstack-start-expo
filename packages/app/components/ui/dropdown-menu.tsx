@@ -1,7 +1,7 @@
-import { Icon } from '@app/components/ui/icon';
-import { NativeOnlyAnimatedView } from '@app/components/ui/native-only-animated-view';
-import { TextClassContext } from '@app/components/ui/text';
-import { cn } from '@app/lib/utils';
+import { Icon } from './icon';
+import { NativeOnlyAnimatedView } from './native-only-animated-view';
+import { TextClassContext } from './text';
+import { cn } from '../../lib/utils';
 import * as DropdownMenuPrimitive from '@rn-primitives/dropdown-menu';
 import { Check, ChevronDown, ChevronRight, ChevronUp } from 'lucide-react-native';
 import * as React from 'react';

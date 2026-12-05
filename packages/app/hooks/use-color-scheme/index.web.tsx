@@ -2,7 +2,7 @@
 
 import { useTheme } from 'better-themes';
 import { useEffect, useState } from 'react';
-import { isTheme, Theme } from '@app/providers/theme/types';
+import { isTheme, Theme } from '../../providers/theme/types';
 type TColorScheme = 'light' | 'dark';
 
 

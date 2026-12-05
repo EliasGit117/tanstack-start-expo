@@ -3,13 +3,13 @@ import type { CompilerOptions } from '@inlang/paraglide-js';
 
 // Single source of truth for the Paraglide compiler options.
 //
-// Two things compile the messages into `src/paraglide`: the bundler plugin in
+// Two things compile the messages into `paraglide`: the bundler plugin in
 // `apps/web/rsbuild.config.ts` and the `i18n:compile` script. Both must use
 // the same options, otherwise whichever ran last decides the generated
 // runtime (cookie name, locale strategy) for every app.
 export const paraglideOptions: CompilerOptions = {
   project: path.join(import.meta.dirname, 'project.inlang'),
-  outdir: path.join(import.meta.dirname, 'src/paraglide'),
+  outdir: path.join(import.meta.dirname, 'paraglide'),
   strategy: ['cookie', 'preferredLanguage', 'url', 'baseLocale'],
   cookieName: 'lang',
   // The bundler plugin passes `isServer: undefined` unless told otherwise,

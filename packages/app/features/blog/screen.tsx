@@ -1,7 +1,7 @@
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
-import { Text } from '@app/components/ui/text';
+import { Text } from '../../components/ui/text';
 import { Image } from 'expo-image';
-import { m } from '@app/paraglide/messages';
+import { m } from '../../paraglide/messages';
 
 
 export function BlogScreen() {

@@ -1,11 +1,7 @@
 {
   "extends": ["expo/tsconfig.base", "@repo/typescript-config/base.json"],
   "compilerOptions": {
-    "jsx": "react-jsx",
-    "paths": {
-      "@app/*": ["../../packages/app/src/*"],
-      "@navigation": ["../../packages/navigation/src/index.ts"]
-    }
+    "jsx": "react-jsx"
   },
   "include": ["**/*.ts", "**/*.tsx", "nativewind-env.d.ts"]
 }

@@ -1,13 +1,13 @@
 import { ScrollView, StyleSheet } from 'react-native'
-import { Button } from '@app/components/ui/button'
-import { Text } from '@app/components/ui/text'
-import { useParams, useRouter } from '@navigation'
-import { m } from '@app/paraglide/messages'
-import { getUser } from '@app/lib/users'
+import { Button } from '../../components/ui/button'
+import { Text } from '../../components/ui/text'
+import { useParams, useRouter } from '@repo/navigation'
+import { m } from '../../paraglide/messages'
+import { getUser } from '../../lib/users'
 
 /**
  * Cross-platform user detail. Reads the `id` route param via
- * @navigation — `$id` on web (TanStack Router), `[id]` on native
+ * @repo/navigation — `$id` on web (TanStack Router), `[id]` on native
  * (expo-router).
  */
 export function UserDetailScreen() {

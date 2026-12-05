@@ -1,4 +1,4 @@
-import { m } from '@app/paraglide/messages'
+import { m } from '@repo/app/paraglide/messages'
 import { Stack } from 'expo-router'
 
 

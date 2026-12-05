@@ -1,9 +1,9 @@
 import '../global.css';
 import { NativeTabs } from 'expo-router/unstable-native-tabs';
-import { THEME } from '@app/providers/theme/theme';
-import { useColorScheme } from '@app/hooks/use-color-scheme';
-import { Providers } from '@app/providers';
-import { m } from '@app/paraglide/messages';
+import { THEME } from '@repo/app/providers/theme/theme';
+import { useColorScheme } from '@repo/app/hooks/use-color-scheme';
+import { Providers } from '@repo/app/providers';
+import { m } from '@repo/app/paraglide/messages';
 
 
 export default function RootLayout() {

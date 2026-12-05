@@ -7,7 +7,7 @@ import { paraglideOptions } from '../../packages/app/i18n.config.mts';
 
 
 const workspaceRoot = path.resolve(__dirname, '../..');
-const appSrc = path.resolve(workspaceRoot, 'packages/app/src');
+const appSrc = path.resolve(workspaceRoot, 'packages/app');
 const navigationSrc = path.resolve(workspaceRoot, 'packages/navigation/src');
 
 // Packages shipped as untranspiled JSX / Flow / modern syntax that must go
@@ -20,9 +20,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      'react-native$': 'react-native-web',
-      '@app': appSrc,
-      '@navigation$': path.join(navigationSrc, 'index.ts')
+      'react-native$': 'react-native-web'
     },
     // `.web.*` first so packages with web builds (and our own `.web.tsx`
     // files) win over the native implementation.

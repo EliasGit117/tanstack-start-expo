@@ -1,11 +1,11 @@
 'use client';
 
 import { View } from 'react-native';
-import { Button } from '@app/components/ui/button';
-import { Text } from '@app/components/ui/text';
-import { Theme } from '@app/providers/theme/types';
-import { useColorScheme } from '@app/hooks/use-color-scheme';
-import { m } from '@app/paraglide/messages';
+import { Button } from '../../components/ui/button';
+import { Text } from '../../components/ui/text';
+import { Theme } from '../../providers/theme/types';
+import { useColorScheme } from '../../hooks/use-color-scheme';
+import { m } from '../../paraglide/messages';
 
 const OPTIONS: { value: Theme; label: () => string; icon: string }[] = [
   { value: Theme.Light, label: () => m['features.settings.theme.light'](), icon: '☀️' },

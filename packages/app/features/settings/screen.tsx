@@ -1,8 +1,8 @@
 import { Platform, ScrollView, StyleSheet } from 'react-native';
-import { Button } from '@app/components/ui/button'
-import { Text } from '@app/components/ui/text'
-import { m } from '@app/paraglide/messages'
-import { resetLocale } from '@app/providers/locale'
+import { Button } from '../../components/ui/button'
+import { Text } from '../../components/ui/text'
+import { m } from '../../paraglide/messages'
+import { resetLocale } from '../../providers/locale'
 import { ThemeSwitcher } from './theme-switcher'
 /**
  * Cross-platform Settings screen. Rendered by the TanStack Start route on web

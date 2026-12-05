@@ -7,7 +7,7 @@ import {
   overwriteGetLocale,
   overwriteSetLocale,
   type Locale, isLocale
-} from '@app/paraglide/runtime';
+} from '../../paraglide/runtime';
 
 
 const LOCALE_KEY = 'locale';
