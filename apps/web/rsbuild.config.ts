@@ -21,7 +21,6 @@ export default defineConfig({
   resolve: {
     alias: {
       'react-native$': 'react-native-web',
-      '@app$': path.join(appSrc, 'index.ts'),
       '@app': appSrc,
       '@navigation$': path.join(navigationSrc, 'index.ts')
     },
@@ -36,7 +35,12 @@ export default defineConfig({
   source: {
     include: [transpiledPackages, appSrc, navigationSrc],
     define: {
-      __DEV__: JSON.stringify(process.env.NODE_ENV !== 'production')
+      __DEV__: JSON.stringify(process.env.NODE_ENV !== 'production'),
+      // React Native and Expo packages read these from `process.env`, which
+      // does not exist in the browser. Metro inlines them on native; do the
+      // same here.
+      'process.env.EXPO_OS': JSON.stringify('web'),
+      'process.env.JEST_WORKER_ID': 'undefined'
     }
   },
   plugins: [

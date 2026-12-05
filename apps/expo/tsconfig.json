@@ -3,7 +3,6 @@
   "compilerOptions": {
     "jsx": "react-jsx",
     "paths": {
-      "@app": ["../../packages/app/src/index.ts"],
       "@app/*": ["../../packages/app/src/*"],
       "@navigation": ["../../packages/navigation/src/index.ts"]
     }

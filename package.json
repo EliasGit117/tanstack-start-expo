@@ -12,7 +12,10 @@
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "react-native": "0.85.3",
+    "react-native-reanimated": "4.3.1",
+    "react-native-screens": "4.25.2",
     "react-native-svg": "15.15.4",
+    "react-native-worklets": "0.8.3",
     "tailwindcss": "^3.4.19",
     "typescript": "^6.0.2"
   },
@@ -22,15 +25,20 @@
     "web:dev": "turbo run dev --filter=web",
     "web:build": "turbo run build --filter=web",
     "web:build:nitro": "turbo run build:nitro --filter=web",
+    "web:smoke-test": "cd apps/web && bun run smoke-test",
     "expo:start": "cd apps/expo && bun run start",
     "expo:ios": "cd apps/expo && bun run ios",
     "expo:android": "cd apps/expo && bun run android"
   },
   "trustedDependencies": [
+    "bufferutil",
     "esbuild",
-    "lightningcss"
+    "lightningcss",
+    "utf-8-validate"
   ],
   "devDependencies": {
-    "turbo": "^2.11.13"
+    "bufferutil": "^4.1.0",
+    "turbo": "^2.11.13",
+    "utf-8-validate": "^6.0.6"
   }
 }

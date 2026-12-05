@@ -10,8 +10,10 @@ import type { QueryClient } from '@tanstack/react-query';
 import { ReactNativeWebStyleTag } from '@/components/style-tag.tsx';
 import '../styles.css';
 import { getLocale } from '@app/paraglide/runtime';
+import { m } from '@app/paraglide/messages';
 import type { ReactNode } from 'react';
 import { Header } from '@/components/header.tsx';
+import { Providers } from '@app/providers';
 
 
 interface IRouterContext {
@@ -23,26 +25,28 @@ export const Route = createRootRouteWithContext<IRouterContext>()({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'TanStack Start Starter' }
+      { title: m['app.title']() }
     ]
   }),
   shellComponent: RootDocument,
-  notFoundComponent: () => <p>Not Found</p>
+  notFoundComponent: () => <p>{m['app.notFound']()}</p>
 });
 
 function RootDocument({ children }: { children: ReactNode }) {
   const locale = getLocale();
 
   return (
-    <html lang={locale}>
+    <html lang={locale} suppressHydrationWarning>
     <head title="TanStack Start Starter">
       <ReactNativeWebStyleTag/>
       <HeadContent/><title></title>
     </head>
     <body>
 
+    <Providers>
     <Header/>
     {children}
+    </Providers>
 
     <TanStackDevtools
       config={{ position: 'bottom-right' }}

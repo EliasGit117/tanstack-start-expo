@@ -17,6 +17,24 @@ import { getLocale, setLocale } from '@app/paraglide/runtime';
 import { ToggleGroup, ToggleGroupItem } from '@app/components/ui/toggle-group';
 import { TimerResetIcon } from 'lucide-react-native';
 import { Icon } from '@app/components/ui/icon';
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@app/components/ui/dialog';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@app/components/ui/dropdown-menu';
 
 
 export function HomeScreen() {
@@ -25,6 +43,57 @@ export function HomeScreen() {
 
   return (
     <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.container}>
+      <Dialog>
+        <DialogTrigger asChild>
+          <Button variant="outline">
+            <Text>Open Dialog</Text>
+          </Button>
+        </DialogTrigger>
+        <DialogContent className="sm:max-w-[425px]">
+          <DialogHeader>
+            <DialogTitle>Edit profile</DialogTitle>
+            <DialogDescription>
+              Make changes to your profile here. Click save when you&apos;re done.
+            </DialogDescription>
+          </DialogHeader>
+          <View className="grid gap-4">
+           <Text>Bla bla bla</Text>
+          </View>
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline">
+                <Text>Cancel</Text>
+              </Button>
+            </DialogClose>
+            <Button>
+              <Text>Save changes</Text>
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="outline">
+            <Text>Open Menu</Text>
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className="w-56">
+          <DropdownMenuLabel>My Account</DropdownMenuLabel>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem>
+            <Text>Profile</Text>
+          </DropdownMenuItem>
+          <DropdownMenuItem>
+            <Text>Settings</Text>
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem variant="destructive">
+            <Text>Log out</Text>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
       <Card className="max-w-sm">
         <CardHeader>
           <CardTitle>{m['features.home.title']()}</CardTitle>
@@ -34,7 +103,7 @@ export function HomeScreen() {
         </CardHeader>
 
         <CardContent className="flex-col gap-2">
-          <Text>Locale</Text>
+          <Text>{m['features.home.locale']()}</Text>
           <ToggleGroup
             variant="outline"
             type="single"
@@ -49,7 +118,7 @@ export function HomeScreen() {
             {locales.map((item, index) => (
               <ToggleGroupItem
                 value={item}
-                aria-label={`Select "${item}"`}
+                aria-label={m['features.home.selectLocale']({ locale: item })}
                 isLast={index === locales.length - 1}
                 isFirst={index === 0}
                 key={item}

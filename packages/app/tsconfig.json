@@ -3,7 +3,6 @@
   "compilerOptions": {
     "types": ["react", "react-native", "node"],
     "paths": {
-      "@app": ["./src/index.ts"],
       "@app/*": ["./src/*"],
       "@navigation": ["../navigation/src/index.ts"]
     }
