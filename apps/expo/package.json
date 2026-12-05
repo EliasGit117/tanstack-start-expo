@@ -1,14 +1,16 @@
 {
-  "name": "@repo/expo",
+  "name": "mobile",
   "private": true,
   "version": "0.0.0",
   "main": "expo-router/entry",
   "scripts": {
+    "dev": "expo start",
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "check-types": "tsc --noEmit"
+    "check-types": "tsc --noEmit",
+    "export": "expo export --platform ios --platform android"
   },
   "dependencies": {
     "@repo/app": "workspace:*",

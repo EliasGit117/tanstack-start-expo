@@ -1,5 +1,6 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
+  "ui": "tui",
   "tasks": {
     "transit": {
       "description": "Transit node: matches no script. Lets tasks that depend on it run in parallel while still missing cache when an internal dependency's source changes.",
@@ -31,10 +32,12 @@
       "dependsOn": ["transit", "@repo/app#i18n:compile"]
     },
     "dev": {
-      "description": "Development server. Not cached, runs until stopped.",
+      "description": "Development server (Rsbuild for apps/web, Metro for apps/expo). Not cached, runs until stopped. Interactive so the Expo CLI keys (i, a, r) work in the TUI.",
+      "dependsOn": ["@repo/app#i18n:compile"],
       "cache": false,
       "persistent": true,
-      "passThroughEnv": ["PORT"]
+      "interactive": true,
+      "passThroughEnv": ["PORT", "ANDROID_HOME", "ANDROID_SDK_ROOT", "JAVA_HOME", "EXPO_*", "RCT_*"]
     }
   }
 }
