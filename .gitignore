@@ -22,3 +22,13 @@ apps/mobile/ios
 apps/web/.vercel
 *.orig.*
 web-build
+
+# turborepo
+.turbo
+
+# paraglide / inlang generated files
+packages/app/src/paraglide
+packages/app/project.inlang/.gitignore
+packages/app/project.inlang/.meta.json
+packages/app/project.inlang/README.md
+packages/app/project.inlang/cache

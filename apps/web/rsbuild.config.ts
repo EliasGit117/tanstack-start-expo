@@ -3,6 +3,7 @@ import { defineConfig } from '@rsbuild/core';
 import { pluginReact } from '@rsbuild/plugin-react';
 import { tanstackStart } from '@tanstack/react-start/plugin/rsbuild';
 import { paraglideRspackPlugin } from '@inlang/paraglide-js';
+import { paraglideOptions } from '../../packages/app/i18n.config.mts';
 
 
 const workspaceRoot = path.resolve(__dirname, '../..');
@@ -47,14 +48,7 @@ export default defineConfig({
   ],
   tools: {
     rspack: (config, { target, isProd, appendPlugins }) => {
-      appendPlugins(
-        paraglideRspackPlugin({
-          project: '../../packages/app/project.inlang',
-          outdir: '../../packages/app/src/paraglide',
-          strategy: ['cookie', 'preferredLanguage', 'url', 'baseLocale'],
-          cookieName: 'lang'
-        })
-      );
+      appendPlugins(paraglideRspackPlugin(paraglideOptions));
 
       // Emit the production server as a single file. Rspack loads async
       // chunks through its own runtime (`import('./' + id + '.js')`), which

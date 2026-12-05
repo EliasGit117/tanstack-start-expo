@@ -8,12 +8,10 @@ Open items left after the Vite → Rsbuild migration of `apps/web` (branch `spik
 
 ## Migration follow-ups
 
-- [ ] **Commit the migration.** All changes on `spike/rsbuild` are uncommitted.
-- [ ] **Re-run `rsbuild dev` after the Vite removal.** Dev mode was verified before the Vite packages were removed, not after.
 - [ ] **Check HMR** by editing a shared screen in `packages/app` while `rsbuild dev` runs.
 - [ ] **Pick one production server and delete the other.**
   - `bun run start` — `srvx` serves `dist/server/index.js` plus `dist/client`. One build step.
-  - `bun run build:nitro` / `start:nitro` — standalone Nitro wraps the Rsbuild output (`apps/web/nitro-rsbuild/`). Needed only for Nitro presets or features.
+  - `bun run web:build:nitro`, then `start:nitro` in `apps/web` — standalone Nitro wraps the Rsbuild output (`apps/web/nitro-rsbuild/`). Needed only for Nitro presets or features.
 - [ ] **If Nitro stays:**
   - The production server is forced into a single file (`asyncChunks: false` in `rsbuild.config.ts`) because Nitro cannot trace Rspack's async chunks. Revisit if cold start matters.
   - Only the default Node preset was tested. `bun`, `cloudflare`, `aws-lambda` are unverified.
@@ -29,19 +27,30 @@ Open items left after the Vite → Rsbuild migration of `apps/web` (branch `spik
 
 ## Testing
 
-- [ ] **No test runner.** `vitest` was removed with Vite, and the repo had no test files. Adopt Rstest (`@rstest/core`, `@rstest/adapter-rsbuild`) or another runner, then restore a `test` script in `apps/web`.
-- [ ] `jsdom` and `@testing-library/*` in `apps/web` are unused until a runner exists. Keep or remove with the decision above.
+- [ ] **No test runner.** `vitest` was removed with Vite, and the repo had no test files. Adopt Rstest (`@rstest/core`, `@rstest/adapter-rsbuild`) or another runner, add `test` scripts, and register a `test` task in `turbo.json` (`"dependsOn": ["transit"]`).
+
+## Turborepo
+
+- [ ] **Add `lint` once a linter exists.** Register it in `turbo.json` like `check-types` (`"dependsOn": ["transit"]`).
+- [ ] **Remote cache / CI.** Nothing runs in CI yet. When it does: `turbo run build check-types`, with Remote Caching if build minutes matter.
+- [ ] **Expo scripts bypass turbo** (`expo:start`, `expo:ios`, `expo:android` call the Expo CLI directly). Metro cannot be cached, and the CLI is interactive.
+- [ ] **Do not use `devEngines.packageManager`.** It makes `npx` fail with `EBADDEVENGINES` in this repo (`npx expo ...`). The legacy `packageManager` field is used instead.
+- [ ] **Paraglide compile downloads inlang plugins from a CDN (`@latest`)** on a cold cache, so `i18n:compile` is not fully hermetic. Pin the plugin versions in `project.inlang/settings.json`.
+
+## Dependencies and TypeScript
+
+- [ ] **Replace the `@app` / `@navigation` aliases with package imports.** The alias is declared in five places (three tsconfigs, `rsbuild.config.ts`, `apps/expo/babel.config.js`). Use `"exports": { "./*": "./src/*" }` in the packages and import by package name (`@repo/app/features/home/screen`); relative paths inside a package. No `#` subpath imports.
+- [ ] **`expo-image`** has no imports but is listed in `plugins` in `apps/expo/app.json`. Remove both or neither.
+- [ ] **Rename the `web` package to `@repo/web`** to match the other workspaces; update the `--filter=web` scripts.
+- [ ] **Expo may not understand `catalog:` versions** in `expo install --check` / `expo-doctor`. Bundling works; the version check itself was not run.
 
 ## Cleanup
 
 - [ ] `apps/web/vercel.json` — Vercel deployment is not planned; delete.
-- [ ] `apps/web/tsr.config.json` and `@tanstack/router-cli` — the `generate-routes` script is gone; the Rsbuild plugin generates the route tree.
+- [ ] `apps/web/tsr.config.json` — the `generate-routes` script and `@tanstack/router-cli` are gone; the Rsbuild plugin generates the route tree.
 - [ ] `apps/web/.cta.json` — leftover from the TanStack Start scaffold.
 - [ ] `README.md` — still the unmodified TanStack Start template (mentions Vite and Vitest). Rewrite for the monorepo.
-- [ ] Root `tsconfig.json` is untracked and extends `expo/tsconfig.base`; `main` deleted it. Decide whether it belongs.
 - [ ] `apps/expo/metro.config.js` comment refers to `@repo/ui`, which no longer exists.
-- [ ] `lucide-react-native` and `@rn-primitives/toggle*` are declared in the root `package.json` but used in `packages/app`.
-- [ ] `inline-style-prefixer` and `lucide-react` in `apps/web` — check whether anything still imports them.
 
 ## Environment notes
 

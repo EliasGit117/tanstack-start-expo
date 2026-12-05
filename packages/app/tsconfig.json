@@ -1,22 +1,12 @@
 {
+  "extends": "@repo/typescript-config/bundler.json",
   "compilerOptions": {
-    "target": "ESNext",
-    "module": "ESNext",
-    "moduleResolution": "bundler",
-    "jsx": "react-jsx",
-    "lib": ["ESNext", "DOM"],
-    "strict": true,
-    "allowJs": true,
-    "skipLibCheck": true,
-    "noEmit": true,
-    "esModuleInterop": true,
-    "types": ["react", "react-native"],
-    "baseUrl": ".",
+    "types": ["react", "react-native", "node"],
     "paths": {
-      "@app": ["src/index.ts"],
-      "@app/*": ["src/*"],
+      "@app": ["./src/index.ts"],
+      "@app/*": ["./src/*"],
       "@navigation": ["../navigation/src/index.ts"]
     }
   },
-  "include": ["src/**/*", "nativewind-env.d.ts"]
+  "include": ["src/**/*", "scripts/**/*", "i18n.config.mts", "nativewind-env.d.ts"]
 }

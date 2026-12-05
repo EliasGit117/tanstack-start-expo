@@ -1,25 +1,36 @@
 {
   "name": "tanstack-start-expo",
   "private": true,
+  "packageManager": "bun@1.4.4",
   "workspaces": [
     "apps/*",
     "packages/*"
   ],
+  "catalog": {
+    "@types/react": "^19.2.0",
+    "nativewind": "^4.2.5",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-native": "0.85.3",
+    "react-native-svg": "15.15.4",
+    "tailwindcss": "^3.4.19",
+    "typescript": "^6.0.2"
+  },
   "scripts": {
-    "web:dev": "cd apps/web && bun run dev",
-    "web:build": "cd apps/web && bun run build",
+    "build": "turbo run build",
+    "check-types": "turbo run check-types",
+    "web:dev": "turbo run dev --filter=web",
+    "web:build": "turbo run build --filter=web",
+    "web:build:nitro": "turbo run build:nitro --filter=web",
     "expo:start": "cd apps/expo && bun run start",
     "expo:ios": "cd apps/expo && bun run ios",
-    "expo:android": "cd apps/expo && bun run android",
-    "test": "bun --filter '*' test"
+    "expo:android": "cd apps/expo && bun run android"
   },
   "trustedDependencies": [
     "esbuild",
     "lightningcss"
   ],
-  "dependencies": {
-    "@rn-primitives/toggle": "^1.5.2",
-    "@rn-primitives/toggle-group": "^1.5.2",
-    "lucide-react-native": "^1.23.0"
+  "devDependencies": {
+    "turbo": "^2.11.13"
   }
 }
