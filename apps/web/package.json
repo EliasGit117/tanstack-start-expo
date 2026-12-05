@@ -7,7 +7,7 @@
     "build": "rsbuild build",
     "check-types": "tsc --noEmit",
     "start": "srvx --prod -s ../client dist/server/index.js",
-    "build:nitro": "nitro build --dir nitro-rsbuild",
+    "build:nitro": "nitro build",
     "start:nitro": "node .output/server/index.mjs",
     "smoke-test": "bun run scripts/smoke-test.ts"
   },
