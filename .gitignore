@@ -32,3 +32,9 @@ packages/app/project.inlang/.gitignore
 packages/app/project.inlang/.meta.json
 packages/app/project.inlang/README.md
 packages/app/project.inlang/cache
+
+# agent skills (installed per developer via `npx skills add`)
+.agents
+.junie
+.qwen
+skills-lock.json
