@@ -1,10 +1,10 @@
 import { Icon } from './icon';
 import { TextClassContext } from './text';
+import { cn } from '../../lib/utils';
 import * as TogglePrimitive from '@rn-primitives/toggle';
 import { cva, type VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 import { Platform } from 'react-native';
-import { cn } from '../../lib/utils';
 
 const toggleVariants = cva(
   cn(
@@ -38,11 +38,11 @@ const toggleVariants = cva(
 );
 
 function Toggle({
-                  className,
-                  variant,
-                  size,
-                  ...props
-                }: React.ComponentProps<typeof TogglePrimitive.Root> & VariantProps<typeof toggleVariants>) {
+  className,
+  variant,
+  size,
+  ...props
+}: React.ComponentProps<typeof TogglePrimitive.Root> & VariantProps<typeof toggleVariants>) {
   return (
     <TextClassContext.Provider
       value={cn(

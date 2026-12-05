@@ -1,8 +1,7 @@
-import { cva, type VariantProps } from 'class-variance-authority'
-import * as React from 'react'
-import { Platform, Pressable } from 'react-native'
-import { cn } from '../../lib/utils'
-import { TextClassContext } from './text'
+import { TextClassContext } from './text';
+import { cn } from '../../lib/utils';
+import { cva, type VariantProps } from 'class-variance-authority';
+import { Platform, Pressable } from 'react-native';
 
 const buttonVariants = cva(
   cn(
@@ -52,7 +51,7 @@ const buttonVariants = cva(
       size: 'default',
     },
   }
-)
+);
 
 const buttonTextVariants = cva(
   cn(
@@ -72,7 +71,7 @@ const buttonTextVariants = cva(
         ghost: 'group-active:text-accent-foreground',
         link: cn(
           'text-primary group-active:underline',
-          Platform.select({ web: 'underline-offset-4 hover:underline group-hover:underline group-data-[active=true]:underline' })
+          Platform.select({ web: 'underline-offset-4 hover:underline group-hover:underline' })
         ),
       },
       size: {
@@ -87,11 +86,9 @@ const buttonTextVariants = cva(
       size: 'default',
     },
   }
-)
+);
 
-type ButtonProps = React.ComponentProps<typeof Pressable> &
-  React.RefAttributes<typeof Pressable> &
-  VariantProps<typeof buttonVariants>
+type ButtonProps = React.ComponentProps<typeof Pressable> & React.RefAttributes<typeof Pressable> & VariantProps<typeof buttonVariants>;
 
 function Button({ className, variant, size, ...props }: ButtonProps) {
   return (
@@ -102,8 +99,8 @@ function Button({ className, variant, size, ...props }: ButtonProps) {
         {...props}
       />
     </TextClassContext.Provider>
-  )
+  );
 }
 
-export { Button, buttonTextVariants, buttonVariants }
-export type { ButtonProps }
+export { Button, buttonTextVariants, buttonVariants };
+export type { ButtonProps };
