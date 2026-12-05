@@ -11,8 +11,8 @@ Open items left after the Vite → Rsbuild migration of `apps/web` (branch `spik
 - [ ] **Check HMR** by editing a shared screen in `packages/app` while `rsbuild dev` runs.
 - [ ] **Pick one production server and delete the other.**
   - `bun run start` — `srvx` serves `dist/server/index.js` plus `dist/client`. One build step.
-  - `bun run web:build:nitro`, then `start:nitro` in `apps/web` — standalone Nitro wraps the Rsbuild output (`apps/web/nitro-rsbuild/`). Needed only for Nitro presets or features.
-- [ ] **Vercel deploys through the Nitro `vercel` preset.** `apps/web/vercel.json` runs `rsbuild build`, then `nitro build`, which writes `apps/web/.vercel/output` (Build Output API). Without the Nitro step Vercel finds nothing to serve and answers 404. Dropping Nitro means replacing this step first.
+  - `bun run web:build:nitro`, then `start:nitro` in `apps/web` — standalone Nitro wraps the Rsbuild output (`apps/web/nitro.config.ts`). Needed only for Nitro presets or features.
+- [ ] **Vercel deploys through the Nitro `vercel` preset.** The repo has no Vercel-specific code or `vercel.json`. The build command lives in the Vercel project settings: `bun run build && bun run build:nitro`, Framework Preset `Other`, Root Directory `apps/web`. Nitro detects Vercel and writes `apps/web/.vercel/output`. Without the Nitro step Vercel finds nothing to serve and answers 404. Dropping Nitro means replacing this step first.
 - [ ] **If Nitro stays:**
   - The production server is forced into a single file (`asyncChunks: false` in `rsbuild.config.ts`) because Nitro cannot trace Rspack's async chunks. Revisit if cold start matters.
   - Only the default Node preset was tested. `bun`, `cloudflare`, `aws-lambda` are unverified.
