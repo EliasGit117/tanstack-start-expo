@@ -10,7 +10,7 @@
         "utf-8-validate": "^6.0.6",
       },
     },
-    "apps/expo": {
+    "apps/mobile": {
       "name": "mobile",
       "version": "0.0.0",
       "dependencies": {
@@ -1288,7 +1288,7 @@
 
     "mkdirp": ["mkdirp@1.0.4", "", { "bin": { "mkdirp": "bin/cmd.js" } }, "sha512-vVqVZQyf3WLx2Shd0qJ9xuvqgAyKPLAiqITEtqW0oIUjzo3PePDd6fW9iFz30ef7Ysp/oiWqbhszeGWW2T6Gzw=="],
 
-    "mobile": ["mobile@workspace:apps/expo"],
+    "mobile": ["mobile@workspace:apps/mobile"],
 
     "ms": ["ms@2.1.3", "", {}, "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA=="],
 

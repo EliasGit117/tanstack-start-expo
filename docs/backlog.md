@@ -40,8 +40,7 @@ Open items left after the Vite → Rsbuild migration of `apps/web` (branch `spik
 ## Dependencies and TypeScript
 
 - [ ] **Do not add an `exports` map to `@repo/app`.** Its sources sit at the package root so that `@repo/app/features/home/screen` resolves by plain file lookup in TypeScript, Rspack and Metro, including `.web.tsx` and `index` files. TypeScript does not resolve an extensionless wildcard target such as `"./*": "./src/*"`.
-- [ ] **Rename `apps/expo` to `apps/mobile`.** The package is named `mobile` (`expo` would shadow the `expo` dependency), but the folder and the root `expo:*` scripts still say `expo`.
-- [ ] **`expo-image`** has no imports but is listed in `plugins` in `apps/expo/app.json`. Remove both or neither.
+- [ ] **`expo-image`** has no imports but is listed in `plugins` in `apps/mobile/app.json`. Remove both or neither.
 - [ ] **Expo may not understand `catalog:` versions** in `expo install --check` / `expo-doctor`. Bundling works; the version check itself was not run.
 
 ## Cleanup

@@ -32,7 +32,7 @@
       "dependsOn": ["transit", "@repo/app#i18n:compile"]
     },
     "dev": {
-      "description": "Development server (Rsbuild for apps/web, Metro for apps/expo). Not cached, runs until stopped. Interactive so the Expo CLI keys (i, a, r) work in the TUI.",
+      "description": "Development server (Rsbuild for apps/web, Metro for apps/mobile). Not cached, runs until stopped. Interactive so the Expo CLI keys (i, a, r) work in the TUI.",
       "dependsOn": ["@repo/app#i18n:compile"],
       "cache": false,
       "persistent": true,

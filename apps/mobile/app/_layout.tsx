@@ -1,4 +1,4 @@
-import '../global.css';
+import '@/global.css';
 import { NativeTabs } from 'expo-router/unstable-native-tabs';
 import { THEME } from '@repo/app/providers/theme/theme';
 import { useColorScheme } from '@repo/app/hooks/use-color-scheme';

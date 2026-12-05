@@ -2,9 +2,6 @@
   "name": "web",
   "private": true,
   "type": "module",
-  "imports": {
-    "@/*": "./src/*"
-  },
   "scripts": {
     "dev": "rsbuild dev",
     "build": "rsbuild build",
