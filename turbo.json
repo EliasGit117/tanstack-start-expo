@@ -1,0 +1,43 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "ui": "tui",
+  "tasks": {
+    "transit": {
+      "description": "Transit node: matches no script. Lets tasks that depend on it run in parallel while still missing cache when an internal dependency's source changes.",
+      "dependsOn": ["^transit"]
+    },
+    "i18n:compile": {
+      "description": "Compiles Paraglide messages into packages/app/paraglide. Options live in packages/app/i18n.config.mts.",
+      "inputs": [
+        "messages/**",
+        "project.inlang/settings.json",
+        "i18n.config.mts",
+        "scripts/compile-i18n.ts"
+      ],
+      "outputs": ["paraglide/**"]
+    },
+    "build": {
+      "description": "Production build. For apps/web: Rsbuild client and server bundles in dist/.",
+      "dependsOn": ["^build", "@repo/app#i18n:compile"],
+      "env": ["PUBLIC_*"],
+      "outputs": ["dist/**"]
+    },
+    "build:nitro": {
+      "description": "Wraps the Rsbuild output of apps/web with standalone Nitro into .output/.",
+      "dependsOn": ["build"],
+      "outputs": [".output/**"]
+    },
+    "check-types": {
+      "description": "Type-checks a workspace with tsc --noEmit.",
+      "dependsOn": ["transit", "@repo/app#i18n:compile"]
+    },
+    "dev": {
+      "description": "Development server (Rsbuild for apps/web, Metro for apps/mobile). Not cached, runs until stopped. Interactive so the Expo CLI keys (i, a, r) work in the TUI.",
+      "dependsOn": ["@repo/app#i18n:compile"],
+      "cache": false,
+      "persistent": true,
+      "interactive": true,
+      "passThroughEnv": ["PORT", "ANDROID_HOME", "ANDROID_SDK_ROOT", "JAVA_HOME", "EXPO_*", "RCT_*"]
+    }
+  }
+}

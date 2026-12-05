@@ -1,32 +1,11 @@
 {
-  "include": ["**/*.ts", "**/*.tsx"],
+  "extends": "@repo/typescript-config/bundler.json",
   "compilerOptions": {
-    "target": "ES2022",
-    "jsx": "react-jsx",
     "jsxImportSource": "nativewind",
-    "module": "ESNext",
+    "types": ["@rsbuild/core/types"],
     "paths": {
-      "@/*": ["./src/*"],
-      "@app": ["../../packages/app/src/index.ts"],
-      "@app/*": ["../../packages/app/src/*"],
-      "@navigation": ["../../packages/navigation/src/index.ts"]
-    },
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    "types": ["vite/client"],
-
-    /* Bundler mode */
-    "moduleResolution": "bundler",
-    "allowJs": true,
-    "allowImportingTsExtensions": true,
-    "verbatimModuleSyntax": true,
-    "noEmit": true,
-
-    /* Linting */
-    "skipLibCheck": true,
-    "strict": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true
-  }
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx"]
 }

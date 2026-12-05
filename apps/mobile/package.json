@@ -1,0 +1,44 @@
+{
+  "name": "mobile",
+  "private": true,
+  "version": "0.0.0",
+  "main": "expo-router/entry",
+  "scripts": {
+    "dev": "expo start",
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "check-types": "tsc --noEmit",
+    "export": "expo export --platform ios --platform android"
+  },
+  "dependencies": {
+    "@repo/app": "workspace:*",
+    "@repo/navigation": "workspace:*",
+    "expo": "~56.0.16",
+    "expo-constants": "~56.0.21",
+    "expo-image": "~56.0.11",
+    "expo-linking": "~56.0.15",
+    "expo-localization": "~56.0.6",
+    "expo-router": "~56.2.15",
+    "expo-secure-store": "~56.0.4",
+    "expo-status-bar": "~56.0.4",
+    "nativewind": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-native": "catalog:",
+    "react-native-reanimated": "catalog:",
+    "react-native-safe-area-context": "~5.7.0",
+    "react-native-screens": "catalog:",
+    "react-native-svg": "catalog:",
+    "react-native-worklets": "catalog:"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.0",
+    "@repo/typescript-config": "workspace:*",
+    "@types/react": "catalog:",
+    "babel-plugin-react-compiler": "^1.0.0",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:"
+  }
+}

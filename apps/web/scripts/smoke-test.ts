@@ -1,14 +1,13 @@
 #!/usr/bin/env bun
 // Builds the production output and hits it with a real HTTP server, the
-// same way `bun run web:serve` / a real deploy would. Exists because the
-// dev server (`bun run dev`) and the production build go through
-// different Vite pipelines (viteCommonjs's `apply: "serve"` restriction
-// being the sharpest example) — fixes that work in dev have silently
-// broken the production build more than once. Run this before trusting
-// any change to vite.config.ts or its RN/Expo interop dependencies.
+// same way `bun run start` / a real deploy would. Exists because the dev
+// server and the production build bundle differently (minification,
+// `asyncChunks: false` on the server, inlined `process.env.*` defines), so
+// a fix that works in dev can still break the production build. Run this
+// before trusting any change to rsbuild.config.ts or its RN/Expo interop
+// dependencies.
 
 import { spawn } from 'node:child_process';
-import { rm } from 'node:fs/promises';
 
 const webDir = new URL('..', import.meta.url).pathname;
 const PORT = 5299;
@@ -21,6 +20,7 @@ const ERROR_MARKERS = [
   'ReferenceError',
   'require is not defined',
   'window is not defined',
+  'process is not defined',
   'module is not defined',
   'Cannot find module'
 ];
@@ -34,11 +34,10 @@ function run(cmd: string, args: string[], opts: { cwd: string; env?: Record<stri
 
 async function main() {
   console.log('Building production output...');
-  await rm(`${webDir}/.output`, { recursive: true, force: true });
-  await run('bun', ['--bun', 'vite', 'build'], { cwd: webDir });
+  await run('bun', ['run', 'build'], { cwd: webDir });
 
   console.log(`Starting production server on port ${PORT}...`);
-  const server = spawn('bun', ['run', `${webDir}/.output/server/index.mjs`], {
+  const server = spawn('bun', ['run', 'start'], {
     cwd: webDir,
     env: { ...process.env, PORT: String(PORT) },
     stdio: ['ignore', 'pipe', 'pipe']

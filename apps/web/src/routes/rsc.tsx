@@ -1,8 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { createServerFn } from '@tanstack/react-start';
 import { View } from 'react-native';
-import { Text } from '@app/components/ui/text';
-import { m } from '@app/paraglide/messages';
+import { Text } from '@repo/app/components/ui/text';
+import { m } from '@repo/app/paraglide/messages';
 
 const getServerData = createServerFn({ method: 'GET' }).handler(async () => {
   return {

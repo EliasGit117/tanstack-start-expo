@@ -7,13 +7,13 @@ import { TanStackDevtools } from '@tanstack/react-devtools';
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 import { ReactQueryDevtoolsPanel } from '@tanstack/react-query-devtools';
 import type { QueryClient } from '@tanstack/react-query';
-import { ReactNativeWebStyleTag } from '@/components/style-tag.tsx';
-import appCss from '../styles.css?url';
-import { getLocale } from '@app/paraglide/runtime';
-import { m } from '@app/paraglide/messages';
+import { ReactNativeWebStyleTag } from '@/components/style-tag';
+import '@/styles.css';
+import { getLocale } from '@repo/app/paraglide/runtime';
+import { m } from '@repo/app/paraglide/messages';
 import type { ReactNode } from 'react';
-import { Header } from '@/components/header.tsx';
-import { Providers } from '@app/providers';
+import { Header } from '@/components/header';
+import { Providers } from '@repo/app/providers';
 
 
 interface IRouterContext {
@@ -26,9 +26,6 @@ export const Route = createRootRouteWithContext<IRouterContext>()({
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { title: m['app.title']() }
-    ],
-    links: [
-      { rel: 'stylesheet', href: appCss }
     ]
   }),
   shellComponent: RootDocument,
