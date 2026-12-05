@@ -8,7 +8,7 @@ import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 import { ReactQueryDevtoolsPanel } from '@tanstack/react-query-devtools';
 import type { QueryClient } from '@tanstack/react-query';
 import { ReactNativeWebStyleTag } from '@/components/style-tag.tsx';
-import appCss from '../styles.css?url';
+import '../styles.css';
 import { getLocale } from '@app/paraglide/runtime';
 import type { ReactNode } from 'react';
 import { Header } from '@/components/header.tsx';
@@ -24,9 +24,6 @@ export const Route = createRootRouteWithContext<IRouterContext>()({
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { title: 'TanStack Start Starter' }
-    ],
-    links: [
-      { rel: 'stylesheet', href: appCss }
     ]
   }),
   shellComponent: RootDocument,

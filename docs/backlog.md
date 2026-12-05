@@ -1,0 +1,48 @@
+# Backlog
+
+Open items left after the Vite → Rsbuild migration of `apps/web` (branch `spike/rsbuild`, 2026-12-05).
+
+## Blocked
+
+- [ ] **Verify the Expo app in the iOS Simulator.** No iOS runtime is installed in Xcode 27.2 (`xcrun simctl list runtimes` is empty). `xcodebuild -downloadPlatform iOS` exited with code 70 before the download started; retry it, or install via Xcode → Settings → Components. Only the JS bundle was checked so far (`expo export --platform ios` succeeds).
+
+## Migration follow-ups
+
+- [ ] **Commit the migration.** All changes on `spike/rsbuild` are uncommitted.
+- [ ] **Re-run `rsbuild dev` after the Vite removal.** Dev mode was verified before the Vite packages were removed, not after.
+- [ ] **Check HMR** by editing a shared screen in `packages/app` while `rsbuild dev` runs.
+- [ ] **Pick one production server and delete the other.**
+  - `bun run start` — `srvx` serves `dist/server/index.js` plus `dist/client`. One build step.
+  - `bun run build:nitro` / `start:nitro` — standalone Nitro wraps the Rsbuild output (`apps/web/nitro-rsbuild/`). Needed only for Nitro presets or features.
+- [ ] **If Nitro stays:**
+  - The production server is forced into a single file (`asyncChunks: false` in `rsbuild.config.ts`) because Nitro cannot trace Rspack's async chunks. Revisit if cold start matters.
+  - Only the default Node preset was tested. `bun`, `cloudflare`, `aws-lambda` are unverified.
+  - Nitro's bundler prints `INVALID_ANNOTATION` warnings for `/* @__PURE__ */` comments in the Rsbuild output. Harmless; silence them.
+  - `rsbuild dev` runs without Nitro, so `routeRules`, storage and tasks would not work in dev.
+- [ ] **Try real RSC** (`tanstackStart({ rsc: { enabled: true } })`). `src/routes/rsc.tsx` only tests a server function despite its name.
+- [ ] **Paraglide recompiles 2–3 times on dev start**, triggered by `project.inlang/project_id` changes. Noisy, not harmful.
+
+## Bugs
+
+- [ ] **Dark mode is partly broken on Android.** With the device in dark mode: cards are dark on a light background, the "Users" heading is white on light, and the "Details →" links are nearly invisible. Not caused by the migration; likely a leftover from removing the theme provider in `feature/rnr`.
+- [ ] **`TanStackDevtools` renders in the production build.** It is mounted unconditionally in `apps/web/src/routes/__root.tsx`.
+
+## Testing
+
+- [ ] **No test runner.** `vitest` was removed with Vite, and the repo had no test files. Adopt Rstest (`@rstest/core`, `@rstest/adapter-rsbuild`) or another runner, then restore a `test` script in `apps/web`.
+- [ ] `jsdom` and `@testing-library/*` in `apps/web` are unused until a runner exists. Keep or remove with the decision above.
+
+## Cleanup
+
+- [ ] `apps/web/vercel.json` — Vercel deployment is not planned; delete.
+- [ ] `apps/web/tsr.config.json` and `@tanstack/router-cli` — the `generate-routes` script is gone; the Rsbuild plugin generates the route tree.
+- [ ] `apps/web/.cta.json` — leftover from the TanStack Start scaffold.
+- [ ] `README.md` — still the unmodified TanStack Start template (mentions Vite and Vitest). Rewrite for the monorepo.
+- [ ] Root `tsconfig.json` is untracked and extends `expo/tsconfig.base`; `main` deleted it. Decide whether it belongs.
+- [ ] `apps/expo/metro.config.js` comment refers to `@repo/ui`, which no longer exists.
+- [ ] `lucide-react-native` and `@rn-primitives/toggle*` are declared in the root `package.json` but used in `packages/app`.
+- [ ] `inline-style-prefixer` and `lucide-react` in `apps/web` — check whether anything still imports them.
+
+## Environment notes
+
+- The Pixel_9a emulator has Expo Go 58.0.5; this project is on SDK 56 and needs 56.0.4. `expo start --android` will offer to downgrade. Both APKs are cached in `~/.expo/android-apk-cache`.

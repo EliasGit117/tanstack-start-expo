@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { cookieName } from '@app/paraglide/runtime';
 
-// Vite plugin handles locale state
+// Paraglide bundler plugin handles locale state
 export function LocaleProvider({ children }: { children: ReactNode }) {
   return (children);
 }
