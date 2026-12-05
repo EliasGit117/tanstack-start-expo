@@ -12,6 +12,7 @@ Open items left after the Vite → Rsbuild migration of `apps/web` (branch `spik
 - [ ] **Pick one production server and delete the other.**
   - `bun run start` — `srvx` serves `dist/server/index.js` plus `dist/client`. One build step.
   - `bun run web:build:nitro`, then `start:nitro` in `apps/web` — standalone Nitro wraps the Rsbuild output (`apps/web/nitro-rsbuild/`). Needed only for Nitro presets or features.
+- [ ] **Vercel deploys through the Nitro `vercel` preset.** `apps/web/vercel.json` runs `rsbuild build`, then `nitro build`, which writes `apps/web/.vercel/output` (Build Output API). Without the Nitro step Vercel finds nothing to serve and answers 404. Dropping Nitro means replacing this step first.
 - [ ] **If Nitro stays:**
   - The production server is forced into a single file (`asyncChunks: false` in `rsbuild.config.ts`) because Nitro cannot trace Rspack's async chunks. Revisit if cold start matters.
   - Only the default Node preset was tested. `bun`, `cloudflare`, `aws-lambda` are unverified.
@@ -45,7 +46,6 @@ Open items left after the Vite → Rsbuild migration of `apps/web` (branch `spik
 
 ## Cleanup
 
-- [ ] `apps/web/vercel.json` — Vercel deployment is not planned; delete.
 - [ ] `apps/web/tsr.config.json` — the `generate-routes` script and `@tanstack/router-cli` are gone; the Rsbuild plugin generates the route tree.
 - [ ] `apps/web/.cta.json` — leftover from the TanStack Start scaffold.
 - [ ] `README.md` — still the unmodified TanStack Start template (mentions Vite and Vitest). Rewrite for the monorepo.

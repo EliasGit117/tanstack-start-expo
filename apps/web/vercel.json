@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "tanstack-start",
+  "framework": null,
   "installCommand": "bun install",
-  "buildCommand": "bun run build"
+  "buildCommand": "bun run build && bun run build:nitro"
 }
