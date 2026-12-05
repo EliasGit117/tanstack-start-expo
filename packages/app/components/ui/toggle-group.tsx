@@ -1,21 +1,21 @@
 import { Icon } from './icon';
 import { TextClassContext } from './text';
 import { toggleVariants } from './toggle';
+import { cn } from '../../lib/utils';
 import * as ToggleGroupPrimitive from '@rn-primitives/toggle-group';
 import type { VariantProps } from 'class-variance-authority';
 import * as React from 'react';
 import { Platform } from 'react-native';
-import { cn } from '../../lib/utils';
 
 const ToggleGroupContext = React.createContext<VariantProps<typeof toggleVariants> | null>(null);
 
 function ToggleGroup({
-                       className,
-                       variant,
-                       size,
-                       children,
-                       ...props
-                     }: React.ComponentProps<typeof ToggleGroupPrimitive.Root> &
+  className,
+  variant,
+  size,
+  children,
+  ...props
+}: React.ComponentProps<typeof ToggleGroupPrimitive.Root> &
   VariantProps<typeof toggleVariants>) {
   return (
     <ToggleGroupPrimitive.Root
@@ -44,18 +44,18 @@ function useToggleGroupContext() {
 }
 
 function ToggleGroupItem({
-                           className,
-                           children,
-                           variant,
-                           size,
-                           isFirst,
-                           isLast,
-                           ...props
-                         }: React.ComponentProps<typeof ToggleGroupPrimitive.Item> &
+  className,
+  children,
+  variant,
+  size,
+  isFirst,
+  isLast,
+  ...props
+}: React.ComponentProps<typeof ToggleGroupPrimitive.Item> &
   VariantProps<typeof toggleVariants> & {
-  isFirst?: boolean;
-  isLast?: boolean;
-}) {
+    isFirst?: boolean;
+    isLast?: boolean;
+  }) {
   const context = useToggleGroupContext();
   const { value } = ToggleGroupPrimitive.useRootContext();
 

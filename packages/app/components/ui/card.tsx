@@ -1,6 +1,6 @@
-import { View } from 'react-native';
+import { Text, TextClassContext } from './text';
 import { cn } from '../../lib/utils';
-import { TextClassContext, Text } from './text';
+import { View } from 'react-native';
 
 function Card({ className, ...props }: React.ComponentProps<typeof View> & React.RefAttributes<View>) {
   return (
@@ -21,10 +21,10 @@ function CardHeader({ className, ...props }: React.ComponentProps<typeof View> &
 }
 
 function CardTitle({
-                     className,
-                     ref,
-                     ...props
-                   }: React.ComponentProps<typeof Text> & React.RefAttributes<typeof Text>) {
+  className,
+  ref,
+  ...props
+}: React.ComponentProps<typeof Text> & React.RefAttributes<typeof Text>) {
 
   return (
     <Text
@@ -38,9 +38,9 @@ function CardTitle({
 }
 
 function CardDescription({
-                           className,
-                           ...props
-                         }: React.ComponentProps<typeof Text> & React.RefAttributes<typeof Text>) {
+  className,
+  ...props
+}: React.ComponentProps<typeof Text> & React.RefAttributes<typeof Text>) {
   return <Text className={cn('text-muted-foreground text-sm', className)} {...props} />;
 }
 
